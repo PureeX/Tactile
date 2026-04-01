@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рельефно-тактильный дисплей | Инновации для слабовидящих</title>
+    <style>
+        /* --- ШРИФТЫ --- */
+        @font-face {
+            font-family: 'Aprior';
+            src: url('Aprior-Regular.woff2') format('woff2'),
+                 url('Aprior-Regular.ttf') format('truetype');
+        }
+
+        :root {
+            --bg-color: #05070a;
+            --bg-secondary: #0a0f1a;
+            --card-bg: #111827;
+            --text-main: #ffffff;
+            --text-secondary: #94a3b8;
+            --accent: #00f0ff;
+            --accent-secondary: #7b2cbf;
+            --accent-glow: rgba(0, 240, 255, 0.5);
+            --warning: #ff9e00;
+            --success: #00ff88;
+            --grid-line: rgba(0, 240, 255, 0.03);
+            --font-main: 'Aprior', 'Segoe UI', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* --- АНИМИРОВАННЫЙ ФОН С ЧАСТИЦАМИ --- */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -1;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(60px); }
+        }
+
+        /* --- НАВИГАЦИЯ --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(5, 7, 10, 0.8);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            transition: 0.3s;
+        }
+
+        nav.scrolled {
+            padding: 15px 50px;
+            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: 0.3s;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+            transition: 0.3s;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 120px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+            filter: blur(80px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.5; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .hero-badge {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--accent);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 5s ease infinite, fadeInUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        /* --- ИНТЕРАКТИВНАЯ МАТРИЦА --- */
+        .display-matrix {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 6px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 10px;
+            box-shadow: 0 0 40px var(--accent-glow), inset 0 0 40px var(--accent-glow);
+            animation: fadeInUp 0.8s ease 0.6s both;
+            position: relative;
+        }
+
+        .display-matrix::before {
+            content: '10×10 MATRIX';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: var(--bg-color);
+            padding: 0 10px;
+            font-size: 10px;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .dot:hover, .dot.active {
+            background: var(--accent);
+            box-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent);
+            transform: scale(1.5);
+        }
+
+        /* --- КНОПКИ --- */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+            border: none;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: #000;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px var(--accent-glow);
+        }
+
+        /* --- СЕКЦИИ --- */
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .section-header {
+            margin-bottom: 70px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--accent);
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border: 1px solid var(--accent);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-line {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            border-radius: 2px;
+        }
+
+        /* --- КАРТОЧКИ --- */
+        .grid-2, .grid-3, .grid-4 {
+            display: grid;
+            gap: 30px;
+        }
+
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        @media (max-width: 1024px) {
+            .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), transparent);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 30px 60px rgba(0, 240, 255, 0.15);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 240, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--accent);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* --- СТАТИСТИКА --- */
+        .stat-card {
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .stat-number {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- ТАБЛИЦА ЦЕН --- */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .price-table th, .price-table td {
+            padding: 20px 25px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .price-table th {
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .price-table tr:hover {
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .price-highlight {
+            color: var(--warning);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .price-badge {
+            background: var(--success);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* --- ТЕХ ХАРАКТЕРИСТИКИ --- */
+        .spec-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 3px solid var(--text-secondary);
+            transition: 0.3s;
+        }
+
+        .spec-item:hover {
+            border-left-color: var(--accent);
+            background: rgba(0, 240, 255, 0.05);
+            transform: translateX(10px);
+        }
+
+        .spec-item h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .spec-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- ГАЛЕРЕЯ --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            height: 280px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.4s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 20px 50px rgba(0, 240, 255, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(123, 44, 191, 0.1));
+            border-radius: 20px;
+            padding: 80px;
+            text-align: center;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            opacity: 0.3;
+            filter: blur(60px);
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- АНИМАЦИИ ПРИ СКРОЛЛЕ --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+            z-index: 1001;
+            width: 0%;
+            transition: 0.1s;
+        }
+
+        /* --- АДАПТИВНОСТЬ --- */
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .hero { padding: 100px 20px 40px; }
+            .btn-group { flex-direction: column; }
+            .btn { width: 100%; text-align: center; }
+            .cta-section { padding: 40px 20px; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ПРОГРЕСС БАР -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ЧАСТИЦЫ -->
+    <canvas id="particles"></canvas>
+
+    <!-- ФОНОВАЯ СЕТКА -->
+    <div class="bg-grid"></div>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav id="navbar">
+        <div class="logo">RTD <span>PROJECT</span></div>
+        <div class="nav-links">
+            <a href="#problem">Проблема</a>
+            <a href="#solution">Решение</a>
+            <a href="#tech">Технологии</a>
+            <a href="#economics">Экономика</a>
+            <a href="#gallery">Прототип</a>
+            <a href="#contact">Контакты</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-badge">🏆 Всероссийская олимпиада 2026</div>
+        
+        <!-- ИНТЕРАКТИВНАЯ МАТРИЦА -->
+        <div class="display-matrix" id="matrix"></div>
+
+        <h1>ВИДЕТЬ МИР<br>НА ОЩУПЬ</h1>
+        <p>Инновационный рельефно-тактильный дисплей, возвращающий зрение через осязание. Технологии на службе доступности.</p>
+        
+        <div class="btn-group">
+            <a href="#solution" class="btn btn-primary">Изучить проект</a>
+            <a href="#gallery" class="btn btn-secondary">Смотреть прототип</a>
+        </div>
+    </section>
+
+    <!-- ПРОБЛЕМА -->
+    <section id="problem">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Актуальность</span>
+                <h2 class="section-title">Глобальная проблема</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card stat-card fade-in">
+                    <div class="stat-number">2.2 млрд</div>
+                    <div class="stat-label">Людей с нарушениями зрения в мире</div>
+                </div>
+                <div class="card stat-card fade-in">
+                    <div class="stat-number">1.5 млн</div>
+                    <div class="stat-label">Слабовидящих в России</div>
+                </div>
+                <div class="card stat-card fade-in">
+                    <div class="stat-number">13 раз</div>
+                    <div class="stat-label">Дешевле ближайших аналогов</div>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 60px;">
+                <div class="card fade-in">
+                    <div class="card-icon">⚠️</div>
+                    <h3>Проблема доступности</h3>
+                    <p>Существующие решения (HumanWare, Orbit Research) стоят от 200 000 до 1 500 000 рублей, что делает их недоступными для большинства пользователей и образовательных учреждений.</p>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">🎯</div>
+                    <h3>Наше решение</h3>
+                    <p>Рельефно-тактильный дисплей за 37 700 рублей на базе Arduino и сервоприводов SG90 с возможностью вывода графики и шрифта Брайля.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- РЕШЕНИЕ -->
+    <section id="solution" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Инновация</span>
+                <h2 class="section-title">Технологическое решение</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card fade-in">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Механика</h3>
+                    <p>100 сервоприводов SG90 с авторским механизмом компенсации угла рычага. Вариативная высота подъёма точек (0.5-5 мм).</p>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">🔌</div>
+                    <h3>Электроника</h3>
+                    <p>Arduino UNO + 7 ШИМ-преобразователей. Протокол связи I2C. USB-подключение к ПК.</p>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">🖨️</div>
+                    <h3>Производство</h3>
+                    <p>FDM 3D-печать. Материалы: PLA (корпус), PETG (направляющие). Ремонтопригодность.</p>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">💻</div>
+                    <h3>Программное обеспечение</h3>
+                    <p>Десктопное приложение на Python (PyQt5). Алгоритм конвертации изображений в матрицу высот.</p>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">🔤</div>
+                    <h3>Шрифт Брайля</h3>
+                    <p>Поддержка 6-точечной ячейки. Вывод текста и графических изображений в рельефной форме.</p>
+                </div>
+                <div class="card fade-in">
+                    <div class="card-icon">🚀</div>
+                    <h3>Перспективы</h3>
+                    <p>Интеграция машинного зрения для сканирования объектов в пространстве в реальном времени.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТЕХ ХАРАКТЕРИСТИКИ -->
+    <section id="tech">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Спецификации</span>
+                <h2 class="section-title">Технические характеристики</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="grid-4">
+                <div class="spec-item fade-in">
+                    <h4>Разрешение</h4>
+                    <p>10×10 точек (100 сервоприводов)</p>
+                </div>
+                <div class="spec-item fade-in">
+                    <h4>Высота рельефа</h4>
+                    <p>0.5 — 5 мм (вариативно)</p>
+                </div>
+                <div class="spec-item fade-in">
+                    <h4>Микроконтроллер</h4>
+                    <p>Arduino UNO (ATmega328P)</p>
+                </div>
+                <div class="spec-item fade-in">
+                    <h4>Приводы</h4>
+                    <p>Servo SG90 (100 шт.)</p>
+                </div>
+                <div class="spec-item fade-in">
+                    <h4>Питание</h4>
+                    <p>5V USB / Внешний блок</p>
+                </div>
+                <div class="spec-item fade-in">
+                    <h4>Материал корпуса</h4>
+                    <p>PLA / PETG (3D-печать)</p>
+                </div>
+                <div class="spec-item fade-in">
+                    <h4>Связь</h4>
+                    <p>USB + I2C протокол</p>
+                </div>
+                <div class="spec-item fade-in">
+                    <h4>ПО</h4>
+                    <p>Python + PyQt5</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЭКОНОМИКА -->
+    <section id="economics" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Экономика</span>
+                <h2 class="section-title">Ценовое преимущество</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <table class="price-table fade-in">
+                <thead>
+                    <tr>
+                        <th>Устройство</th>
+                        <th>Стоимость</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Perkins SMART Brailler</td>
+                        <td>~350 000 ₽</td>
+                        <td><span style="color: var(--text-secondary);">Аналог</span></td>
+                    </tr>
+                    <tr>
+                        <td>Brailliant BI 40X</td>
+                        <td>~450 000 ₽</td>
+                        <td><span style="color: var(--text-secondary);">Аналог</span></td>
+                    </tr>
+                    <tr>
+                        <td>Canute 360</td>
+                        <td>~500 000 ₽</td>
+                        <td><span style="color: var(--text-secondary);">Аналог</span></td>
+                    </tr>
+                    <tr style="background: rgba(0, 240, 255, 0.05);">
+                        <td style="color: #fff; font-weight: 600;">🏆 Наш прототип (RTD)</td>
+                        <td class="price-highlight">37 700 ₽</td>
+                        <td><span class="price-badge">В разработке</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="cta-section fade-in" style="margin-top: 60px;">
+                <h2>Готовы поддержать проект?</h2>
+                <p>Устройство рекомендуется для внедрения в образовательных учреждениях, реабилитационных центрах и специализированных библиотеках.</p>
+                <div class="btn-group">
+                    <a href="#contact" class="btn btn-primary">Связаться с автором</a>
+                    <a href="#" class="btn btn-secondary">Скачать презентацию</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Прототип</span>
+                <h2 class="section-title">Фото проекта</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="photo-project.jpg" alt="Фото проекта" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>📷<br>Фото прототипа<br>(добавьте файл photo-project.jpg)'</div>'">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="scheme.jpg" alt="Электрическая схема" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>⚡<br>Электрическая схема<br>(добавьте файл scheme.jpg)'</div>'">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="software.jpg" alt="Программное обеспечение" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'gallery-placeholder\'>💻<br>Интерфейс ПО<br>(добавьте файл software.jpg)'</div>'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contact" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="cta-section fade-in">
+                <h2>🤝 Давайте сотрудничать!</h2>
+                <p>Проект участвует во Всероссийской олимпиаде школьников по технологии 2026. Открыт для партнёрства с образовательными и реабилитационными учреждениями.</p>
+                <div class="btn-group">
+                    <a href="mailto:project@example.com" class="btn btn-primary">📧 Написать автору</a>
+                    <a href="#" class="btn btn-secondary">📄 Скачать ПЗ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">RTD PROJECT</div>
+                <div class="footer-links">
+                    <a href="#problem">Проблема</a>
+                    <a href="#solution">Решение</a>
+                    <a href="#tech">Технологии</a>
+                    <a href="#economics">Экономика</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>Всероссийская олимпиада школьников по технологии | 2026</p>
+                <p>Проект: «Рельефно-тактильный дисплей для слабовидящих людей»</p>
+                <p style="margin-top: 15px; opacity: 0.5;">Designed for Accessibility • Made with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // === ПРОГРЕСС БАР ПРОКРУТКИ ===
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const max = document.body.scrollHeight - window.innerHeight;
+            const progress = (scrolled / max) * 100;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+
+            // Навигация
+            const nav = document.getElementById('navbar');
+            if (scrolled > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // === ГЕНЕРАЦИЯ МАТРИЦЫ ТОЧЕК ===
+        const matrix = document.getElementById('matrix');
+        const totalDots = 144; // 12x12
+
+        for (let i = 0; i < totalDots; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            dot.addEventListener('mouseenter', () => {
+                dot.classList.add('active');
+                setTimeout(() => dot.classList.remove('active'), 500);
+            });
+            matrix.appendChild(dot);
+        }
+
+        // Анимация матрицы
+        function animateMatrix() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach(d => d.classList.remove('active'));
+            
+            const pattern = Math.random();
+            if (pattern > 0.5) {
+                for(let i = 0; i < 12; i++) {
+                    dots[i * 12 + 5].classList.add('active');
+                    dots[i * 12 + 6].classList.add('active');
+                    dots[5 * 12 + i].classList.add('active');
+                    dots[6 * 12 + i].classList.add('active');
+                }
+            } else {
+                for(let i = 0; i < 12; i++) {
+                    dots[i].classList.add('active');
+                    dots[132 + i].classList.add('active');
+                    dots[i * 12].classList.add('active');
+                    dots[i * 12 + 11].classList.add('active');
+                }
+            }
+        }
+        setInterval(animateMatrix, 2500);
+        animateMatrix();
+
+        // === ЧАСТИЦЫ НА ФОНЕ ===
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particlesArray = [];
+        const numberOfParticles = 80;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = 'rgba(0, 240, 255, ' + (Math.random() * 0.5 + 0.1) + ')';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // === АНИМАЦИЯ ПРИ СКРОЛЛЕ ===
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // === ПЛАВНЫЙ СКРОЛЛ ДЛЯ ЯКОРЕЙ ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
